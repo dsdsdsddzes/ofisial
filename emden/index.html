@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demandes de grades et serveur CS</title>
+<style>
+body { background-color: white; font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+header { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px; }
+header img { width: 80px; height: 80px; border-radius: 15px; }
+h1 { color: black; font-size: 28px; margin: 0; }
+h2 { margin-top: 40px; color: black; }
+.role-btn, .role-card { display: inline-block; padding: 15px 25px; margin: 10px; border-radius: 10px; cursor: pointer; transition: 0.3s; font-weight: bold; color: white; }
+.role-btn.police { background: #007bff; }
+.role-btn.police:hover { background: #0056b3; }
+.role-btn.justice { background: #6f42c1; }
+.role-btn.justice:hover { background: #4e2a8e; }
+.role-btn.taxi { background: #ffc107; color: black; }
+.role-btn.taxi:hover { background: #e0a800; }
+.role-card.admin { background: rgba(255,0,0,0.15); color: black; border: 1px solid rgba(255,0,0,0.4);}
+.role-card.police { background: rgba(0,0,255,0.15); color: black; border: 1px solid rgba(0,0,255,0.4);}
+.role-card.central { background: rgba(255,215,0,0.15); color: black; border: 1px solid rgba(255,215,0,0.4);}
+.role-card:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(0,255,136,0.6); }
+/* Bouton carte d'identité */
+#idButton { margin-top: 30px; padding: 12px 25px; font-weight: bold; border-radius: 10px; cursor: pointer; background: #0dbf5f; color: white; border: none; transition: 0.3s; }
+#idButton:hover { background: #08a94b; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="Capture d’écran (599).png" alt="Logo CS">
+  <h1>EMDEN CASA STREET_RP</h1>
+</header>
+
+<h2>Développeur: mohammed_amine95</h2>
+<h2>Demandes de grades</h2>
+<div class="role-btn police">👮 Postuler à la police</div>
+<div class="role-btn justice">⚖️ Postuler à la justice</div>
+<div class="role-btn taxi">🚕 Postuler au taxi</div>
+
+<!-- Bouton carte d'identité -->
+<button id="idButton">🆔 Ouvrir la carte d'identité</button>
+
+<h2>Grades sur le serveur</h2>
+<div class="role-card admin" data-role="ADMIN">Administration<br>Contrôle complet du serveur</div>
+<div class="role-card police" data-role="POLICE">Police<br>Protéger l'ordre et appliquer les règles RP</div>
+<div class="role-card central" data-role="CENTRAL BANK">Banque Centrale<br>Gestion de l'argent et influence</div>
+
+<script>
+const webhookPolice = "https://discord.com/api/webhooks/1429589209080926462/ox8Nqt4rGBH9QAXsBjM4Dnp2XSuaBnBYjjCBFRvDdKsD8OlQRaRQIhbEXadMnKGJW54D";
+const webhookTaxi = "https://discord.com/api/webhooks/1429588956055601172/TKNtEr9p98GDuRP5ALyOjaBGen0DsRW1KdbgJvkiilScUEltihCQLDUo9W39NfT4fMo3";
+const webhookAdmin = "https://discord.com/api/webhooks/1429589541072928768/-OafCzujZV82_Jy_F7Ummm_tJ7L8lbEajoOyKX4ALyNgS5PkJDBH21uBNwwgiD0h3-8o";
+const webhookCentral = "https://discord.com/api/webhooks/1429589997723582656/-SuqzV11SAPCFZR3SWSMxszz4OtfQ2W7416YLbEI8jmbS-Bi62Ic78uQbjZW1VDQBmuZ";
+const webhookJustice = "https://discord.com/api/webhooks/1429594279285620897/N8lnpW4qrB6cUciFiJ-QJtgsFfpX8hK1DLyBsFiHkszZINyuaLNRB7mMlwHwXvYDGPUD";
+const webhookID = "https://discord.com/api/webhooks/1429582048380846110/FgHi4A_HUfoxwMaXeFtpxahuNK9PSUwT6RnZBW1UYd5Df5AZ32HeQF6pURRLXBesvIBR";
+
+// Carte d'identité
+document.getElementById("idButton").addEventListener("click", () => {
+  window.location.href = "cart.html";
+});
+
+// Postuler à la police
+document.querySelector(".role-btn.police").addEventListener("click", async () => {
+  let name = prompt("👮 | Nom complet:"); if(!name) return alert("Requis");
+  let age = prompt("👮 | Âge:"); if(!age) return alert("Requis");
+  let robloxName = prompt("👮 | Nom Roblox:"); if(!robloxName) return alert("Requis");
+  let country = prompt("👮 | Pays:"); if(!country) return alert("Requis");
+  let nationalityType = prompt("👮 | Marocain ou étranger?"); if(!nationalityType) return alert("Requis");
+  let discordName = prompt("👮 | Nom Discord:"); if(!discordName) return alert("Requis");
+  let hours = prompt("👮 | Heures d'activité quotidiennes:"); if(!hours) return alert("Requis");
+  let experience = prompt("👮 | Expérience précédente en police:"); if(!experience) return alert("Requis");
+  let reason = prompt("👮 | Pourquoi rejoindre la police?"); if(!reason) return alert("Requis");
+  let mic = prompt("👮 | Possédez-vous un micro? (oui/non)"); if(!mic) return alert("Requis");
+  let responsibility = prompt("👮 | Prêt à assumer la responsabilité?"); if(!responsibility) return alert("Requis");
+  let notes = prompt("👮 | Notes supplémentaires (optionnel):"); if(!notes) notes="Aucune";
+
+  const content = `👮 **Demande Police**
+- Nom complet: ${name}
+- Âge: ${age}
+- Nom Roblox: ${robloxName}
+- Pays: ${country}
+- Nationalité: ${nationalityType}
+- Discord: ${discordName}
+- Heures d'activité quotidiennes: ${hours}
+- Expérience: ${experience}
+- Raison: ${reason}
+- Micro: ${mic}
+- Responsabilité: ${responsibility}
+- Notes: ${notes}`;
+  await fetch(webhookPolice, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({content})});
+  alert("✅ Votre demande pour la police a été envoyée!");
+});
+
+// Postuler à la justice
+document.querySelector(".role-btn.justice").addEventListener("click", async () => {
+  let name = prompt("⚖️ | Nom complet:"); if(!name) return alert("Requis");
+  let age = prompt("⚖️ | Âge:"); if(!age) return alert("Requis");
+  let experience = prompt("⚖️ | Expérience:"); if(!experience) return alert("Requis");
+  let publicLaw = prompt("⚖️ | Connaissance du droit public:"); if(!publicLaw) return alert("Requis");
+  let privateLaw = prompt("⚖️ | Connaissance du droit privé:"); if(!privateLaw) return alert("Requis");
+  let difference = prompt("⚖️ | Différence entre droit public et privé:"); if(!difference) return alert("Requis");
+
+  const content = `⚖️ **Demande Justice**
+- Nom: ${name}
+- Âge: ${age}
+- Expérience: ${experience}
+- Droit public: ${publicLaw}
+- Droit privé: ${privateLaw}
+- Différence: ${difference}`;
+  await fetch(webhookJustice, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({content})});
+  alert("✅ Votre demande pour la justice a été envoyée!");
+});
+
+// Postuler au taxi
+document.querySelector(".role-btn.taxi").addEventListener("click", async () => {
+  let name = prompt("🚕 | Nom complet:"); if(!name) return alert("Requis");
+  let age = prompt("🚕 | Âge:"); if(!age) return alert("Requis");
+  let robloxName = prompt("🚕 | Nom Roblox:"); if(!robloxName) return alert("Requis");
+  let country = prompt("🚕 | Pays:"); if(!country) return alert("Requis");
+  let nationalityType = prompt("🚕 | Marocain ou étranger?"); if(!nationalityType) return alert("Requis");
+  let experience = prompt("🚕 | Expérience taxi:"); if(!experience) return alert("Requis");
+  let hours = prompt("🚕 | Heures de travail quotidiennes:"); if(!hours) return alert("Requis");
+  let mapKnowledge = prompt("🚕 | Connaissance de la carte de la ville:"); if(!mapKnowledge) return alert("Requis");
+  let mic = prompt("🚕 | Possédez-vous un micro? (oui/non)"); if(!mic) return alert("Requis");
+  let reason = prompt("🚕 | Pourquoi rejoindre le taxi?"); if(!reason) return alert("Requis");
+  let notes = prompt("🚕 | Notes supplémentaires (optionnel):"); if(!notes) notes="Aucune";
+
+  const content = `🚕 **Demande Taxi**
+- Nom complet: ${name}
+- Âge: ${age}
+- Nom Roblox: ${robloxName}
+- Pays: ${country}
+- Nationalité: ${nationalityType}
+- Expérience: ${experience}
+- Heures de travail quotidiennes: ${hours}
+- Connaissance carte ville: ${mapKnowledge}
+- Micro: ${mic}
+- Raison: ${reason}
+- Notes: ${notes}`;
+  await fetch(webhookTaxi, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({content})});
+  alert("✅ Votre demande pour le taxi a été envoyée!");
+});
+
+// Postuler aux grades
+document.querySelectorAll(".role-card").forEach(btn=>{
+  btn.addEventListener("click", async ()=>{
+    let name = prompt(`Demande grade ${btn.dataset.role}\nNom complet:`); if(!name) return alert("Requis");
+    let age = prompt("Âge:"); if(!age) return alert("Requis");
+    let reason = prompt("Raison de la demande:"); if(!reason) return alert("Requis");
+    let webhook;
+    if(btn.dataset.role==="ADMIN") webhook=webhookAdmin;
+    else if(btn.dataset.role==="POLICE") webhook=webhookPolice;
+    else if(btn.dataset.role==="CENTRAL BANK") webhook=webhookCentral;
+    const content = `**Demande grade: ${btn.dataset.role}**
+- Nom: ${name}
+- Âge: ${age}
+- Raison: ${reason}`;
+    await fetch(webhook,{method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({content})});
+    alert("✅ Votre demande a été envoyée!");
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قائمة الأغاني</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap');
+
+body {
+  font-family: 'Almarai', sans-serif;
+  background-color: #fff;
+  color: #000;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 { margin-bottom: 20px; }
+
+.songs-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.song-item {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  width: 250px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+.song-item audio { width: 100%; margin-top: 5px; }
+
+nav {
+  background: #e20000;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: #d402e7;
+  transition: 0.3s;
+}
+nav a:hover { background-color: #0056b3; }
+</style>
+</head>
+<body>
+
+<h1>🎵  musique</h1>
+
+<!-- القائمة الرئيسية للرجوع للصفحة الرئيسية -->
+<nav>
+  <a href="page.html">🏠 الصفحة الرئيسية</a>
+</nav>
+
+<!-- قائمة الأغاني -->
+<div class="songs-list">
+  <div class="song-item">
+    <p>Saad Lamjarred - Ana Machi Sahel (EXCLUSIVE ...</p>
+    <audio controls>
+      <source src="Saad Lamjarred - Ana Machi Sahel (EXCLUSIVE Music Video) _ (سعد لمجرد - انا ماشي ساهل (حصريأ(M4A_128K).m4a" type="audio/mpeg">
+      متصفحك لا يدعم تشغيل الصوت
+    </audio>
+  </div>
+  <div class="song-item">
+    <p>Benny Adam __ lartisteofficiel - Quand elle da ..</p>
+    <audio controls>
+      <source src="Benny Adam _ _lartisteofficiel  - Quand elle danse(M4A_128K).m4a" type="audio/mpeg">
+      متصفحك لا يدعم تشغيل الصوت
+    </audio>
+  </div>
+  <div class="song-item">
+    <p>Magic System - Magic In The Air (slowed)(M4 ...</p>
+    <audio controls>
+      <source src="Magic System - Magic In The Air (slowed)(M4A_128K).m4a" type="audio/mpeg">
+      متصفحك لا يدعم تشغيل الصوت
+    </audio>
+  </div>
+</div>
+
+</body>
+</html>

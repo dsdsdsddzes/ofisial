@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMDEN CASA STREET_RP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap');
+
+body {
+  font-family: 'Almarai', sans-serif;
+  background-color: #fff;
+  color: #000;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* شعار السيرفر */
+#logo {
+  margin-top: 20px;
+}
+#logo img {
+  width: 140px;
+  height: auto;
+}
+
+/* عنوان السيرفر */
+h1 { margin: 10px 0; font-size: 28px; }
+h3 { margin: 5px 0 20px 0; font-size: 16px; color: #333; }
+
+/* القائمة الرئيسية */
+nav {
+  background: #111;
+  padding: 10px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+nav a, nav span {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+nav a:hover, nav span:hover { background-color: #007bff; }
+
+/* أزرار رئيسية */
+.main-buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.main-buttons button, .main-buttons a.button-chop {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  color: #fff;
+}
+.main-buttons button:hover, .main-buttons a.button-chop:hover { transform: scale(1.05); }
+
+/* ألوان الأزرار */
+#btnRules { background: #007bff; }
+#btnTerms { background: #ff9900; }
+.button-chop { background: #ce0000; }
+
+/* الأقسام المخفية */
+.hidden-section { display: none; margin-top: 15px; text-align: right; display: inline-block; }
+
+/* لوحة الإعدادات */
+#settingsPanel {
+  display: none;
+  margin-top: 25px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+#settingsPanel label { margin-right: 10px; font-weight: bold; }
+#settingsPanel select { padding: 5px; font-size: 16px; border-radius: 5px; }
+
+</style>
+</head>
+<body>
+
+<!-- الشعار -->
+<div id="logo">
+  <img src="Capture d’écran (599).png" alt="شعار EMDEN CASA STREET_RP">
+</div>
+
+<h1>EMDEN CASA STREET_RP</h1>
+<h3>المطور mohammed_amine95</h3>
+
+<!-- القائمة الرئيسية -->
+<nav>
+  <span onclick="toggleSettings()">⚙️ الإعدادات</span>
+  <span onclick="enterEmergency()">🚨 الطوارئ</span>
+  <a href="index.html">الطلبات📃</a>
+</nav>
+
+<!-- أزرار رئيسية -->
+<div class="main-buttons">
+  <button id="btnRules" onclick="toggleSection('rules')">📜 قوانين السيرفر</button>
+  <button id="btnTerms" onclick="toggleSection('terms')">📑 شروط الاستخدام</button>
+  <a href="chop.html" class="button-chop">الذهاب إلى CHOP</a>
+   <a href="musique.html" class="button-chop">الدهاب لي الموسيقى</a>
+</div>
+
+<!-- أقسام مخفية -->
+<div id="rules" class="hidden-section">
+  <ul>
+    <li>🧍‍♂️ الالتزام بالأدب والاحترام بين الأعضاء.</li>
+    <li>❌ ممنوع السب أو الإهانة أو السلوك العدائي.</li>
+    <li>📢 يمنع نشر روابط خارجية بدون إذن الإدارة.</li>
+    <li>🎮 الالتزام بقوانين لعب RP وعدم استغلال الأخطاء.</li>
+    <li>⚖️ أي مخالفة قد تؤدي إلى حظر أو عقوبة مناسبة.</li>
+    <li>💬 التفاعل مع القنوات المخصصة لكل قسم وعدم الخروج عنها.</li>
+  </ul>
+</div>
+
+<div id="terms" class="hidden-section">
+  <ul>
+    <li>🔹 استخدام السيرفر يكون وفق القوانين الموضحة أعلاه.</li>
+    <li>🔹 عدم محاولة اختراق أو استغلال الأخطاء التقنية.</li>
+    <li>🔹 أي مخالفة قد تؤدي لإيقاف الحساب أو الحظر المؤقت/الدائم.</li>
+    <li>🔹 الالتزام بالتواصل بشكل محترم مع الإدارة والأعضاء.</li>
+  </ul>
+</div>
+
+<div id="emergencyPanel" class="hidden-section">
+  <h2>بيانات الطوارئ</h2>
+  <ul id="emergencyInfo"></ul>
+</div>
+
+<!-- لوحة الإعدادات -->
+<div id="settingsPanel">
+  <h2>إعدادات الموقع</h2>
+  <label for="bgColor">لون الخلفية:</label>
+  <select id="bgColor" onchange="changeBgColor(this.value)">
+    <option value="#fff">أبيض</option>
+    <option value="#000">أسود</option>
+    <option value="#f6c833">أصفر</option>
+    <option value="#ff4d4d">أحمر</option>
+  </select>
+  <br><br>
+  <label for="textColor">لون النص:</label>
+  <select id="textColor" onchange="changeTextColor(this.value)">
+    <option value="#000">أسود</option>
+    <option value="#fff">أبيض</option>
+    <option value="#111">رمادي داكن</option>
+    <option value="#007bff">أزرق</option>
+  </select>
+  <br><br>
+  <button onclick="toggleDarkMode()" style="padding:8px 15px; border:none; border-radius:6px; cursor:pointer; background:#444; color:#fff;">تبديل الوضع الليلي</button>
+</div>
+
+<script>
+let darkMode = false;
+
+function toggleSection(id) {
+  const section = document.getElementById(id);
+  section.style.display = (section.style.display === "none" || section.style.display === "") ? "block" : "none";
+}
+
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  panel.style.display = (panel.style.display === "none" || panel.style.display === "") ? "block" : "none";
+}
+
+function enterEmergency() {
+  const name = prompt("ادخل اسمك:");
+  const id = prompt("ادخل ID الخاص بك:");
+  if(name && id) {
+    document.getElementById("emergencyInfo").innerHTML = `<li>الاسم: ${name}</li><li>ID: ${id}</li>`;
+    document.getElementById("emergencyPanel").style.display = "block";
+    sendToDiscord(name, id);
+  }
+}
+
+function sendToDiscord(name, id) {
+  const webhookURL = "https://discord.com/api/webhooks/1430303192939499551/uvbDcb5hPhjeo3H21mvt1kyy8DBakU0tXzE-KiAZ8p_NxdIm6f861ECnUvROVZ2pG285";
+  fetch(webhookURL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: `🚨 طوارئ!\nالاسم: ${name}\nID: ${id}` })
+  });
+}
+
+function changeBgColor(color) { document.body.style.backgroundColor = color; }
+function changeTextColor(color) { document.body.style.color = color; }
+
+function toggleDarkMode() {
+  darkMode = !darkMode;
+  if(darkMode) {
+    document.body.style.backgroundColor = "#111";
+    document.body.style.color = "#fff";
+  } else {
+    document.body.style.backgroundColor = document.getElementById('bgColor').value;
+    document.body.style.color = document.getElementById('textColor').value;
+  }
+}
+</script>
+
+</body>
+</html>
